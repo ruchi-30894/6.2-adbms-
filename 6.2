@@ -1,0 +1,14 @@
+
+ques1:-
+
+db.products.aggregate([{$group:{_id:"$supplier",total_stock:{$sum:"$stock_quantity"}}},{$project:{_id:0,supplier:"$_id",total_stock:1}},{$sort:{total_stock:-1}}]);
+
+ques2:-
+
+db.products.aggregate([{$group:{_id:"$category",average_price:{$avg:"$price"}}},{$project:{_id:0,category:"$_id",average_price:{$round:["$average_price",2]}}},{$sort:{average_price:-1}}]);
+
+ques3:-
+
+db.products.aggregate([{$group:{_id:"$category",total_stock:{$sum:"$stock_quantity"}}},{$match:{total_stock:{$lt:50}}},{$project:{_id:0,category:"$_id",total_stock:1}},{$sort:{total_stock:1}}]);
+
+
